@@ -37,6 +37,16 @@ _report_cwd() {
 }
 add-zsh-hook precmd _report_cwd
 
+# A TUI killed with its ssh connection never turns its modes off. The kitty
+# keyboard stack is per screen, so pop it on both sides of leaving the alternate
+# one. 1047 rather than 1049, which would also move the cursor.
+_reset_terminal_modes() {
+    [[ -t 1 && $TERM != (dumb|linux) ]] || return 0
+    print -n '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1005l\e[?1006l\e[?1015l\e[?1016l'
+    print -n '\e[<99u\e[?1047l\e[<99u\e[>4m\e[?25h'
+}
+add-zsh-hook precmd _reset_terminal_modes
+
 if [[ -n $GHOSTTY_RESOURCES_DIR && $TERM == xterm-ghostty && -z $ZELLIJ && -z $TMUX ]]; then
     source "$GHOSTTY_RESOURCES_DIR"/shell-integration/zsh/ghostty-integration
 fi
