@@ -71,6 +71,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   temporary file and committed with `mv`.
 - Tool detection in `.shell_aliases` used `[ -x "$(command -v x)" ]`, which
   fails for functions, aliases and builtins.
+- A TUI cut off by a dropped ssh connection no longer leaves mouse reports and
+  escape sequences on the command line: mouse tracking, the keyboard protocol
+  and the alternate screen are reset before each prompt.
 
 ## [1.2.0] - 2026-09-07
 
